@@ -1356,12 +1356,23 @@ but `Flavor` of the same name cannot be assigned to `Brand`.
 🦴 *utilities*: compare if the two values are nominally equal.
 
 Works with both `Brand` and `Flavor`.
+Passing two different names does not compile.
+At runtime, the names are compared only for object values.
+On a primitive the name exists only in the types, so the result is `true`.
 
 ```ts
-const b1 = brand('x', 1)
-const b2 = brand('y', 1)
+const b1 = brand('x', { a: 1 })
+const b2 = brand('x', { a: 2 })
+nominalMatch(b1, b2) // true
 
-nominalMatch(b1, b2) // false
+const b3 = brand('y', { a: 1 })
+// @ts-expect-error different names do not compile
+nominalMatch(b1, b3) // false
+
+const p1 = brand('x', 1)
+const p2 = brand('y', 1)
+// @ts-expect-error different names do not compile
+nominalMatch(p1, p2) // true
 ```
 
 ## Functional Types
