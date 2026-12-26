@@ -6,7 +6,7 @@ import ecTwoSlash from 'expressive-code-twoslash'
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://cyberuni.github.io',
-	base: '/type-plus',
+	base: process.env.SITE_BASE ?? '/type-plus',
 	integrations: [
 		starlight({
 			// Code blocks tagged ```ts twoslash are compiled by the real TypeScript

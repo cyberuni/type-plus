@@ -13,6 +13,7 @@
 			"outputs": ["lib/**", "esm/**", "dist/**", ".astro/**"]
 		},
 		"website#build": {
+			"env": ["SITE_BASE"],
 			"dependsOn": ["^build"],
 			"inputs": ["astro.config.mjs", "src/", "public/", "tsconfig.json"],
 			"outputs": ["dist/**", ".astro/**"]
