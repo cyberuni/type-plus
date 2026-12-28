@@ -1,5 +1,11 @@
 # type-plus
 
+## 8.0.3
+
+### Patch Changes
+
+- 3930488: Correct the `nominalMatch` example in the readme: different names do not compile, and primitive values match at runtime.
+
 ## 8.0.2
 
 ### Patch Changes
